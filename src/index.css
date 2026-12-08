@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', Arial, sans-serif;
+  --color-ink: #14233d;
+  --color-muted: #4c5e76;
+  --color-denim: #285a9d;
+  --color-ice: #eef4fc;
+  --color-line: #dae3ef;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body { @apply bg-white text-ink font-sans; overflow-wrap: anywhere; }
+  :focus-visible { outline: 3px solid #3e71b5; outline-offset: 3px; }
+  button:not(:disabled), select:not(:disabled), input[type='checkbox']:not(:disabled), input[type='radio']:not(:disabled) { cursor: pointer; }
+  input[type='checkbox'], input[type='radio'] { @apply size-[18px] shrink-0 accent-denim; }
+  progress { @apply block overflow-hidden rounded-full bg-[#dbe7f6] accent-denim; }
+  progress::-webkit-progress-bar { background: #dbe7f6; }
+  progress::-webkit-progress-value { background: var(--color-denim); border-radius: 99px; }
+  progress::-moz-progress-bar { background: var(--color-denim); border-radius: 99px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1296px] px-5 sm:px-8 lg:px-10; }
+  .section-title { @apply text-[clamp(1.8rem,3.4vw,2.65rem)] leading-[1.12] font-extrabold tracking-[-.052em]; }
+  .panel { @apply min-w-0 rounded-[14px] border border-line bg-white; }
+  .btn { @apply inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-sm font-bold leading-snug sm:px-4; }
+  .btn-primary { @apply border border-denim bg-denim text-white hover:border-[#214978] hover:bg-[#214978]; }
+  .btn-outline { @apply border border-[#bacee6] bg-white text-[#244c81] hover:bg-[#edf4fb]; }
+  .btn-link { @apply px-1 text-denim hover:text-[#183f76] hover:underline sm:px-1; }
+  .btn:disabled, .btn-disabled { @apply cursor-not-allowed border border-line bg-[#edf1f6] text-[#53657d]; }
+  .icon-btn { @apply inline-grid min-h-11 min-w-11 shrink-0 place-items-center rounded-lg border border-[#cddbeb] bg-white font-bold text-denim hover:bg-ice; }
+  .icon-tile { @apply inline-grid size-11 shrink-0 place-items-center rounded-[10px] bg-[#e9f1fc] text-lg font-bold text-denim; }
+  .badge { @apply inline-flex rounded-md bg-[#edf3fb] px-2 py-1 text-xs font-bold text-[#315680]; }
+  .badge-success { @apply bg-[#e9f6ee] text-[#20583e]; }
+  .field { @apply min-h-11 w-full min-w-0 rounded-lg border border-[#9eafc4] bg-white px-3 py-2 text-base text-ink placeholder:text-[#5b6d85]; }
+  .field:read-only:not(select) { @apply bg-[#f6f9fc]; }
+  .choice { @apply mb-2 flex min-h-11 items-center gap-3 rounded-lg border border-line bg-white px-3 py-2 text-sm leading-relaxed has-checked:border-[#779bc7] has-checked:bg-ice; }
+  .step { @apply flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg border border-line p-2 text-sm font-semibold text-denim; }
+  .step-current { @apply border-denim bg-denim text-white hover:bg-[#214978]; }
+  .reading { @apply max-w-[68ch] text-[17px] leading-[1.85] text-[#24364e] sm:text-[18px]; }
+  .art-label { @apply text-xs; }
+}
